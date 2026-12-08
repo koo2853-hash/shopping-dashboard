@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>쇼핑 자동화 현황판</title>
+<style>
+:root{--background:#ffffff;--foreground:#171717;--muted:rgba(23,23,23,.07);--muted-foreground:rgba(23,23,23,.55);--surface-primary:rgba(23,23,23,.04);--border:rgba(23,23,23,.1);--destructive:#dc2626;--success:#059669;--chart-1:#0284c7;--chart-3:#d97706;--chart-4:#9333ea;--radius:.625rem;--font-sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--background:#171717;--foreground:#fafafa;--muted:rgba(250,250,250,.15);--muted-foreground:rgba(250,250,250,.55);--surface-primary:rgba(250,250,250,.08);--border:rgba(250,250,250,.1);--destructive:#f87171;--success:#34d399;--chart-1:#38bdf8;--chart-3:#fbbf24;--chart-4:#c084fc}}
+*{box-sizing:border-box}
+html{background:var(--background);color:var(--foreground);font:14px/1.5 var(--font-sans)}
+body{margin:0 auto;max-width:880px;padding:32px 20px 48px}
+.hdr{margin-bottom:24px}.hdr h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}
+.lbl{color:var(--muted-foreground);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:4px 0 28px}
+.v{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.v small{font-size:13px;font-weight:500;color:var(--muted-foreground);margin-left:2px}
+.d{font-size:12px;color:var(--muted-foreground)}
+.bad{color:var(--destructive)}.ok{color:var(--success)}.warn{color:var(--chart-3)}
+.tabs{display:flex;gap:4px;background:var(--muted);padding:3px;border-radius:var(--radius);width:fit-content;margin-bottom:16px}
+.tabs button{border:0;background:transparent;color:var(--muted-foreground);font:500 12px var(--font-sans);padding:6px 12px;border-radius:calc(var(--radius) - 2px);cursor:pointer}
+.tabs button.on{background:var(--background);color:var(--foreground)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--surface-primary);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:outline-color .2s;outline:1px solid transparent}
+.card:hover{outline-color:var(--border)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.name{font-weight:600;font-size:14px}
+.pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
+.pill.ok{background:color-mix(in oklab,var(--success) 18%,transparent)}
+.pill.bad{background:color-mix(in oklab,var(--destructive) 18%,transparent)}
+.pill.warn{background:color-mix(in oklab,var(--chart-3) 20%,transparent)}
+.pill.mute{background:var(--muted);color:var(--muted-foreground)}
+.m{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.m .v{font-size:18px}
+.next{font-size:12px;border-top:1px solid var(--border);padding-top:8px}
+.next b{font-weight:600}
+.more{display:none;font-size:12px;color:var(--muted-foreground);line-height:1.6}
+.card.open .more{display:block}
+.tl{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:64px 14px 1fr;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+.date{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted-foreground);padding-top:1px}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--chart-1)}
+.dot.dl{background:var(--destructive)}.dot.an{background:var(--chart-4)}
+.row .t{font-size:13px}.row .s{font-size:12px;color:var(--muted-foreground)}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--muted-foreground);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.rt{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.rt:last-child{border-bottom:0}
+.panel{display:none}.panel.on{display:block}
+.fade{animation:f .6s ease-out}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+</style></head><body>
+<div class="hdr"><h1>쇼핑 자동화 현황판</h1><div class="lbl">2026년 12월 8일 19:00 기준</div></div>
+
+<div class="stats fade">
+ <div><div class="lbl">로그인 정상</div><div class="v"><span class="cnt" data-n="3">0</span><small>/ 6곳</small></div><div class="d">네이버, 쿠팡, 무신사</div></div>
+ <div><div class="lbl">로그인 풀림</div><div class="v bad"><span class="cnt" data-n="2">0</span><small>곳</small></div><div class="d">카카오, SSG</div></div>
+ <div><div class="lbl">카카오 체험단 신청</div><div class="v"><span class="cnt" data-n="66">0</span><small>건</small></div><div class="d">12/4 이후 누적</div></div>
+ <div><div class="lbl">네이버 받을 수 있는 적립</div><div class="v"><span class="cnt" data-n="1600">0</span><small>원</small></div><div class="d">적립 완료 300원</div></div>
+</div>
+
+<div class="tabs" id="tabs">
+ <button class="on" data-p="sites">사이트별</button>
+ <button data-p="time">마감 · 발표 일정</button>
+ <button data-p="auto">자동 실행</button>
+</div>
+
+<div class="panel on" id="sites"><div class="grid">
+ <div class="card"><div class="top"><span class="name">카카오 선물 체험단</span><span class="pill bad bad">로그인 풀림</span></div>
+  <div class="m"><div><div class="lbl">누적 신청</div><div class="v">66</div></div><div><div class="lbl">오늘 신청</div><div class="v">5</div></div></div>
+  <div class="next"><b>할 일</b> 재로그인 ('로그인 상태 유지' 체크)</div>
+  <div class="more">오늘 10:23에 다시 로그인했는데 11:00부터 또 풀렸어요. 비밀번호가 필요해서 자동 재로그인이 안 돼요. 로그인되면 11~22시 복구 루틴이 매시 5분에 확인해요. 당첨 여부도 로그인해야 볼 수 있어요.</div></div>
+
+ <div class="card"><div class="top"><span class="name">네이버페이 리뷰</span><span class="pill warn warn">답변 대기</span></div>
+  <div class="m"><div><div class="lbl">남은 리뷰</div><div class="v">10건</div></div><div><div class="lbl">등록 완료</div><div class="v">2건</div></div></div>
+  <div class="next"><b>할 일</b> 사진 넣을지, "사진 없이 올려"인지 답하기</div>
+  <div class="more">12/11 마감 5건(데카트론 장갑 3, 긴팔 티, 큐라프록스 칫솔 400원), 12/12 마감 C2 양말 3건, 12/19 마감 네파 2건. 데카트론 긴팔 티는 기억 안 난다고 하셔서 빼둔 상태예요. 머플러 크림은 이미 같은 상품 적립을 받아서 적립 없이 '리뷰쓰기'만 떠요.</div></div>
+
+ <div class="card"><div class="top"><span class="name">쿠팡 리뷰</span><span class="pill warn warn">후기 필요</span></div>
+  <div class="m"><div><div class="lbl">작성 가능</div><div class="v">195개</div></div><div><div class="lbl">등록</div><div class="v">0</div></div></div>
+  <div class="next"><b>할 일</b> 상품별로 "번호: 별점, 한마디" 보내기</div>
+  <div class="more">로그인 정상. 리뷰를 써도 PC에서 확인되는 적립금은 없어요. 리뷰어 점수와 체험단 초대 기회를 위한 작업이에요(12/7 점수 241).</div></div>
+
+ <div class="card"><div class="top"><span class="name">무신사 체험단</span><span class="pill mute">미실행</span></div>
+  <div class="m"><div><div class="lbl">모집 중</div><div class="v">273개</div></div><div><div class="lbl">신청 중</div><div class="v">0</div></div></div>
+  <div class="next"><b>할 일</b> 첫 실행 (사이즈, 제외 품목 설정)</div>
+  <div class="more">로그인 정상. 오늘 마감 26개, 12/9 15개, 12/10 21개, 12/13 134개, 12/14 77개. PC 웹은 "앱에서만 신청" 안내가 떠서 모바일 화면 신청 테스트가 필요해요. 매일 10시 루틴이 추천 목록만 만들고 있어요.</div></div>
+
+ <div class="card"><div class="top"><span class="name">29CM 체험단</span><span class="pill mute">직접 신청</span></div>
+  <div class="m"><div><div class="lbl">모집 중</div><div class="v">75개</div></div><div><div class="lbl">AI 신청</div><div class="v">불가</div></div></div>
+  <div class="next"><b>할 일</b> 앱에서 직접 신청 (오늘 자정 마감 25개)</div>
+  <div class="more">12/1 공지로 외부 AI 에이전트의 대리 활동이 제한돼요. 목록 정리와 추천까지만 해요. 마감: 12/8 25개, 12/10 25개, 12/13 25개.</div></div>
+
+ <div class="card"><div class="top"><span class="name">SSG 체험단</span><span class="pill bad bad">로그아웃</span></div>
+  <div class="m"><div><div class="lbl">응모</div><div class="v">0</div></div><div><div class="lbl">스킬</div><div class="v">준비됨</div></div></div>
+  <div class="next"><b>할 일</b> SSG 로그인 후 첫 실행</div>
+  <div class="more">제외 품목이 비어 있어서 첫 실행 때 한 번 물어봐요. 본인이 아닌 대리 응모는 당첨 취소 사유라서, 확인받은 건만 하나씩 응모해요.</div></div>
+</div><div class="lbl" style="margin-top:10px">카드를 누르면 자세한 내용이 보여요</div></div>
+
+<div class="panel" id="time">
+ <div class="legend"><span><i style="background:var(--destructive)"></i>마감</span><span><i style="background:var(--chart-4)"></i>당첨 발표</span></div>
+ <div class="tl">
+  <div class="row"><div class="date">12/8</div><div class="dot dl"></div><div><div class="t">29CM 25개 · 무신사 26개 모집 마감</div><div class="s">23:59까지</div></div></div>
+  <div class="row"><div class="date">12/8~10</div><div class="dot an"></div><div><div class="t">카카오 12/7 신청분 41개 발표</div><div class="s">당첨되면 알림톡</div></div></div>
+  <div class="row"><div class="date">12/9</div><div class="dot dl"></div><div><div class="t">무신사 15개 모집 마감</div></div></div>
+  <div class="row"><div class="date">12/10</div><div class="dot an"></div><div><div class="t">카카오: 춘식이 양털 담요, 티블레스 바디로션</div></div></div>
+  <div class="row"><div class="date">12/10</div><div class="dot dl"></div><div><div class="t">29CM 25개 · 무신사 21개 마감</div></div></div>
+  <div class="row"><div class="date">12/11</div><div class="dot dl"></div><div><div class="t">네이버 리뷰 5건 작성기한</div><div class="s">데카트론 장갑 3, 긴팔 티, 큐라프록스 칫솔</div></div></div>
+  <div class="row"><div class="date">12/12</div><div class="dot dl"></div><div><div class="t">네이버 리뷰 3건 작성기한</div><div class="s">C2 러닝 양말</div></div></div>
+  <div class="row"><div class="date">12/13</div><div class="dot dl"></div><div><div class="t">29CM 25개 · 무신사 134개 마감</div></div></div>
+  <div class="row"><div class="date">12/14</div><div class="dot an"></div><div><div class="t">카카오: 비비앙 미스트, 멜릭서 키트, 페사드 핸드크림</div><div class="s">같은 날 무신사 77개 마감</div></div></div>
+  <div class="row"><div class="date">12/16, 18</div><div class="dot an"></div><div><div class="t">카카오 12/8 신청분 5개</div><div class="s">쿠오카 핸드크림·로션, 솔테라 디퓨저, 지오마 스크럽, 유라지 립</div></div></div>
+  <div class="row"><div class="date">12/19</div><div class="dot dl"></div><div><div class="t">네이버 리뷰 2건 작성기한</div><div class="s">네파 머플러, 트루퍼</div></div></div>
+ </div></div>
+
+<div class="panel" id="auto">
+ <div class="rt"><div><div>체험단 자동 신청 + 무신사 추천</div><div class="lbl">매일 10:00 · 다음 12/9 10:00</div></div><div class="bad" style="font-size:12px">오늘 0건 (로그인 풀림)</div></div>
+ <div class="rt"><div><div>카카오 로그인 풀림 복구 후 신청</div><div class="lbl">11~22시 매시 5분</div></div><div class="d" style="font-size:12px">대기 (오늘 수동 5건 완료)</div></div>
+ <div class="rt"><div><div>카카오 로그인 점검 + 재로그인</div><div class="lbl">1시간마다 · 12/10 정오까지</div></div><div class="bad" style="font-size:12px">11:00부터 계속 풀림</div></div>
+ <div class="lbl" style="margin-top:10px">카카오 재로그인은 비밀번호가 필요해서 루틴이 대신 못 해요. 11:00에 알림 메일 1번 보냈어요.</div>
+</div>
+
+<script>
+document.querySelectorAll('.cnt').forEach(el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/800),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e).toLocaleString();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+</script>
+</body></html>
