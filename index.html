@@ -10,13 +10,25 @@
 *{box-sizing:border-box}
 html{background:var(--background);color:var(--foreground);font:14px/1.5 var(--font-sans)}
 body{margin:0 auto;max-width:880px;padding:32px 20px 48px}
-.hdr{margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.hdr h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}
-.rf{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface-primary);color:var(--foreground);font:500 12px var(--font-sans);padding:7px 12px;border-radius:var(--radius);cursor:pointer;white-space:nowrap;flex-shrink:0}
-.rf:hover{background:var(--muted)}.rf:active{transform:scale(.97)}
-.rf svg{width:14px;height:14px}.rf.spin svg{animation:sp .8s linear infinite}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.hdr h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface-primary);color:var(--foreground);font:500 12px var(--font-sans);padding:7px 12px;border-radius:var(--radius);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--muted)}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+.btn.pri:hover{opacity:.88}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn svg{width:14px;height:14px}
+.btn.spin svg{animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+.banner{display:none;font-size:13px;padding:10px 14px;border-radius:var(--radius);background:var(--surface-primary);margin-bottom:20px;line-height:1.6}
+.banner.on{display:block}
+.banner b{font-weight:600}
+.banner .dotp{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--chart-3);margin-right:8px;animation:pl 1.4s ease-in-out infinite}
+.banner.done .dotp{background:var(--success);animation:none}
+@keyframes pl{50%{opacity:.3}}
 .lbl{color:var(--muted-foreground);font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:4px 0 28px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:8px 0 28px}
 .v{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .v small{font-size:13px;font-weight:500;color:var(--muted-foreground);margin-left:2px}
 .d{font-size:12px;color:var(--muted-foreground)}
@@ -25,11 +37,11 @@ body{margin:0 auto;max-width:880px;padding:32px 20px 48px}
 .tabs button{border:0;background:transparent;color:var(--muted-foreground);font:500 12px var(--font-sans);padding:6px 12px;border-radius:calc(var(--radius) - 2px);cursor:pointer}
 .tabs button.on{background:var(--background);color:var(--foreground)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.card{background:var(--surface-primary);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:outline-color .2s;outline:1px solid transparent}
+.card{background:var(--surface-primary);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;outline:1px solid transparent;transition:outline-color .2s}
 .card:hover{outline-color:var(--border)}
-.top{display:flex;justify-content:space-between;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .name{font-weight:600;font-size:14px}
-.pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
+.pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .pill.ok{background:color-mix(in oklab,var(--success) 18%,transparent)}
 .pill.bad{background:color-mix(in oklab,var(--destructive) 18%,transparent)}
 .pill.warn{background:color-mix(in oklab,var(--chart-3) 20%,transparent)}
@@ -37,11 +49,10 @@ body{margin:0 auto;max-width:880px;padding:32px 20px 48px}
 .m{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .m .v{font-size:18px}
 .next{font-size:12px;border-top:1px solid var(--border);padding-top:8px}
-.next b{font-weight:600}
+.next b{font-weight:600;margin-right:4px}
 .more{display:none;font-size:12px;color:var(--muted-foreground);line-height:1.6}
 .card.open .more{display:block}
-.tl{display:flex;flex-direction:column}
-.row{display:grid;grid-template-columns:64px 14px 1fr;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--border)}
+.row{display:grid;grid-template-columns:80px 14px 1fr;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--border)}
 .row:last-child{border-bottom:0}
 .date{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted-foreground);padding-top:1px}
 .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--chart-1)}
@@ -53,83 +64,81 @@ body{margin:0 auto;max-width:880px;padding:32px 20px 48px}
 .rt{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
 .rt:last-child{border-bottom:0}
 .panel{display:none}.panel.on{display:block}
-.fade{animation:f .6s ease-out}
+.fade{animation:f .5s ease-out}
 @keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.err{margin-top:16px;font-size:12px;color:var(--muted-foreground)}
 </style></head><body>
-<div class="hdr"><div><h1>쇼핑 자동화 현황판</h1><div class="lbl">2026년 12월 8일 19:00 기준</div></div><button class="rf" id="rf" type="button" aria-label="새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>새로고침</button></div>
-
-<div class="stats fade">
- <div><div class="lbl">로그인 정상</div><div class="v"><span class="cnt" data-n="3">0</span><small>/ 6곳</small></div><div class="d">네이버, 쿠팡, 무신사</div></div>
- <div><div class="lbl">로그인 풀림</div><div class="v bad"><span class="cnt" data-n="2">0</span><small>곳</small></div><div class="d">카카오, SSG</div></div>
- <div><div class="lbl">카카오 체험단 신청</div><div class="v"><span class="cnt" data-n="66">0</span><small>건</small></div><div class="d">12/4 이후 누적</div></div>
- <div><div class="lbl">네이버 받을 수 있는 적립</div><div class="v"><span class="cnt" data-n="1600">0</span><small>원</small></div><div class="d">적립 완료 300원</div></div>
+<div class="hdr">
+ <div><h1>쇼핑 자동화 현황판</h1><div class="lbl" id="upd">불러오는 중…</div></div>
+ <div class="btns">
+  <button class="btn" id="rf" type="button" title="저장된 최신 숫자를 다시 불러와요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>새로고침</button>
+  <button class="btn pri" id="up" type="button" title="Aside가 각 사이트를 다시 확인해서 숫자를 새로 만들어요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>지금 업데이트</button>
+ </div>
 </div>
-
+<div class="banner" id="bn"></div>
+<div class="stats" id="stats"></div>
 <div class="tabs" id="tabs">
  <button class="on" data-p="sites">사이트별</button>
  <button data-p="time">마감 · 발표 일정</button>
  <button data-p="auto">자동 실행</button>
 </div>
-
-<div class="panel on" id="sites"><div class="grid">
- <div class="card"><div class="top"><span class="name">카카오 선물 체험단</span><span class="pill bad bad">로그인 풀림</span></div>
-  <div class="m"><div><div class="lbl">누적 신청</div><div class="v">66</div></div><div><div class="lbl">오늘 신청</div><div class="v">5</div></div></div>
-  <div class="next"><b>할 일</b> 재로그인 ('로그인 상태 유지' 체크)</div>
-  <div class="more">오늘 10:23에 다시 로그인했는데 11:00부터 또 풀렸어요. 비밀번호가 필요해서 자동 재로그인이 안 돼요. 로그인되면 11~22시 복구 루틴이 매시 5분에 확인해요. 당첨 여부도 로그인해야 볼 수 있어요.</div></div>
-
- <div class="card"><div class="top"><span class="name">네이버페이 리뷰</span><span class="pill warn warn">답변 대기</span></div>
-  <div class="m"><div><div class="lbl">남은 리뷰</div><div class="v">10건</div></div><div><div class="lbl">등록 완료</div><div class="v">2건</div></div></div>
-  <div class="next"><b>할 일</b> 사진 넣을지, "사진 없이 올려"인지 답하기</div>
-  <div class="more">12/11 마감 5건(데카트론 장갑 3, 긴팔 티, 큐라프록스 칫솔 400원), 12/12 마감 C2 양말 3건, 12/19 마감 네파 2건. 데카트론 긴팔 티는 기억 안 난다고 하셔서 빼둔 상태예요. 머플러 크림은 이미 같은 상품 적립을 받아서 적립 없이 '리뷰쓰기'만 떠요.</div></div>
-
- <div class="card"><div class="top"><span class="name">쿠팡 리뷰</span><span class="pill warn warn">후기 필요</span></div>
-  <div class="m"><div><div class="lbl">작성 가능</div><div class="v">195개</div></div><div><div class="lbl">등록</div><div class="v">0</div></div></div>
-  <div class="next"><b>할 일</b> 상품별로 "번호: 별점, 한마디" 보내기</div>
-  <div class="more">로그인 정상. 리뷰를 써도 PC에서 확인되는 적립금은 없어요. 리뷰어 점수와 체험단 초대 기회를 위한 작업이에요(12/7 점수 241).</div></div>
-
- <div class="card"><div class="top"><span class="name">무신사 체험단</span><span class="pill mute">미실행</span></div>
-  <div class="m"><div><div class="lbl">모집 중</div><div class="v">273개</div></div><div><div class="lbl">신청 중</div><div class="v">0</div></div></div>
-  <div class="next"><b>할 일</b> 첫 실행 (사이즈, 제외 품목 설정)</div>
-  <div class="more">로그인 정상. 오늘 마감 26개, 12/9 15개, 12/10 21개, 12/13 134개, 12/14 77개. PC 웹은 "앱에서만 신청" 안내가 떠서 모바일 화면 신청 테스트가 필요해요. 매일 10시 루틴이 추천 목록만 만들고 있어요.</div></div>
-
- <div class="card"><div class="top"><span class="name">29CM 체험단</span><span class="pill mute">직접 신청</span></div>
-  <div class="m"><div><div class="lbl">모집 중</div><div class="v">75개</div></div><div><div class="lbl">AI 신청</div><div class="v">불가</div></div></div>
-  <div class="next"><b>할 일</b> 앱에서 직접 신청 (오늘 자정 마감 25개)</div>
-  <div class="more">12/1 공지로 외부 AI 에이전트의 대리 활동이 제한돼요. 목록 정리와 추천까지만 해요. 마감: 12/8 25개, 12/10 25개, 12/13 25개.</div></div>
-
- <div class="card"><div class="top"><span class="name">SSG 체험단</span><span class="pill bad bad">로그아웃</span></div>
-  <div class="m"><div><div class="lbl">응모</div><div class="v">0</div></div><div><div class="lbl">스킬</div><div class="v">준비됨</div></div></div>
-  <div class="next"><b>할 일</b> SSG 로그인 후 첫 실행</div>
-  <div class="more">제외 품목이 비어 있어서 첫 실행 때 한 번 물어봐요. 본인이 아닌 대리 응모는 당첨 취소 사유라서, 확인받은 건만 하나씩 응모해요.</div></div>
-</div><div class="lbl" style="margin-top:10px">카드를 누르면 자세한 내용이 보여요</div></div>
-
-<div class="panel" id="time">
- <div class="legend"><span><i style="background:var(--destructive)"></i>마감</span><span><i style="background:var(--chart-4)"></i>당첨 발표</span></div>
- <div class="tl">
-  <div class="row"><div class="date">12/8</div><div class="dot dl"></div><div><div class="t">29CM 25개 · 무신사 26개 모집 마감</div><div class="s">23:59까지</div></div></div>
-  <div class="row"><div class="date">12/8~10</div><div class="dot an"></div><div><div class="t">카카오 12/7 신청분 41개 발표</div><div class="s">당첨되면 알림톡</div></div></div>
-  <div class="row"><div class="date">12/9</div><div class="dot dl"></div><div><div class="t">무신사 15개 모집 마감</div></div></div>
-  <div class="row"><div class="date">12/10</div><div class="dot an"></div><div><div class="t">카카오: 춘식이 양털 담요, 티블레스 바디로션</div></div></div>
-  <div class="row"><div class="date">12/10</div><div class="dot dl"></div><div><div class="t">29CM 25개 · 무신사 21개 마감</div></div></div>
-  <div class="row"><div class="date">12/11</div><div class="dot dl"></div><div><div class="t">네이버 리뷰 5건 작성기한</div><div class="s">데카트론 장갑 3, 긴팔 티, 큐라프록스 칫솔</div></div></div>
-  <div class="row"><div class="date">12/12</div><div class="dot dl"></div><div><div class="t">네이버 리뷰 3건 작성기한</div><div class="s">C2 러닝 양말</div></div></div>
-  <div class="row"><div class="date">12/13</div><div class="dot dl"></div><div><div class="t">29CM 25개 · 무신사 134개 마감</div></div></div>
-  <div class="row"><div class="date">12/14</div><div class="dot an"></div><div><div class="t">카카오: 비비앙 미스트, 멜릭서 키트, 페사드 핸드크림</div><div class="s">같은 날 무신사 77개 마감</div></div></div>
-  <div class="row"><div class="date">12/16, 18</div><div class="dot an"></div><div><div class="t">카카오 12/8 신청분 5개</div><div class="s">쿠오카 핸드크림·로션, 솔테라 디퓨저, 지오마 스크럽, 유라지 립</div></div></div>
-  <div class="row"><div class="date">12/19</div><div class="dot dl"></div><div><div class="t">네이버 리뷰 2건 작성기한</div><div class="s">네파 머플러, 트루퍼</div></div></div>
- </div></div>
-
-<div class="panel" id="auto">
- <div class="rt"><div><div>체험단 자동 신청 + 무신사 추천</div><div class="lbl">매일 10:00 · 다음 12/9 10:00</div></div><div class="bad" style="font-size:12px">오늘 0건 (로그인 풀림)</div></div>
- <div class="rt"><div><div>카카오 로그인 풀림 복구 후 신청</div><div class="lbl">11~22시 매시 5분</div></div><div class="d" style="font-size:12px">대기 (오늘 수동 5건 완료)</div></div>
- <div class="rt"><div><div>카카오 로그인 점검 + 재로그인</div><div class="lbl">1시간마다 · 12/10 정오까지</div></div><div class="bad" style="font-size:12px">11:00부터 계속 풀림</div></div>
- <div class="lbl" style="margin-top:10px">카카오 재로그인은 비밀번호가 필요해서 루틴이 대신 못 해요. 11:00에 알림 메일 1번 보냈어요.</div>
-</div>
-
+<div class="panel on" id="sites"><div class="grid" id="grid"></div><div class="lbl" style="margin-top:10px">카드를 누르면 자세한 내용이 보여요</div></div>
+<div class="panel" id="time"><div class="legend"><span><i style="background:var(--destructive)"></i>마감</span><span><i style="background:var(--chart-4)"></i>당첨 발표</span></div><div id="tl"></div></div>
+<div class="panel" id="auto"><div id="rts"></div>
+ <div class="lbl" style="margin-top:12px">'지금 업데이트'를 누르면 GitHub 요청 창이 열려요. 초록색 <b>Create</b> 버튼만 누르면 Aside가 15분 안에 사이트들을 다시 확인해서 이 화면을 새로 고쳐요. 매일 10:30, 20:30에는 요청 없이도 자동으로 업데이트돼요.</div></div>
+<div class="err" id="err"></div>
 <script>
-document.querySelectorAll('.cnt').forEach(el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/800),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e).toLocaleString();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+const REPO='koo2853-hash/shopping-dashboard';
+const REQ_TITLE='현황판 업데이트 요청';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=null, openCards=new Set(), pollT=null;
+
+function render(d,animate){
+  $('upd').textContent=d.updatedLabel||'';
+  $('stats').innerHTML=d.stats.map(s=>`<div><div class="lbl">${esc(s.label)}</div><div class="v ${s.tone||''}"><span class="cnt" data-n="${+s.value||0}">${animate?0:(+s.value||0).toLocaleString()}</span><small>${esc(s.unit)}</small></div><div class="d">${esc(s.sub)}</div></div>`).join('');
+  $('grid').innerHTML=d.sites.map((c,i)=>`<div class="card${openCards.has(i)?' open':''}" data-i="${i}"><div class="top"><span class="name">${esc(c.name)}</span><span class="pill ${c.tone} ${c.tone==='mute'?'':c.tone}">${esc(c.status)}</span></div>
+   <div class="m">${c.metrics.map(m=>`<div><div class="lbl">${esc(m.label)}</div><div class="v">${esc(m.value)}</div></div>`).join('')}</div>
+   <div class="next"><b>할 일</b>${esc(c.todo)}</div>${c.detail?`<div class="more">${esc(c.detail)}</div>`:''}</div>`).join('');
+  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;c.classList.toggle('open');c.classList.contains('open')?openCards.add(i):openCards.delete(i)});
+  $('tl').innerHTML=d.timeline.length?d.timeline.map(t=>`<div class="row"><div class="date">${esc(t.date)}</div><div class="dot ${t.kind}"></div><div><div class="t">${esc(t.title)}</div>${t.sub?`<div class="s">${esc(t.sub)}</div>`:''}</div></div>`).join(''):'<div class="lbl">다가오는 일정이 없어요</div>';
+  $('rts').innerHTML=d.routines.map(r=>`<div class="rt"><div>${esc(r.name)}</div><div class="d">다음 ${esc(r.next)}</div></div>`).join('');
+  $('err').textContent=(d.errors||[]).length?'확인 못 한 항목: '+d.errors.join(' / '):'';
+  if(animate){document.querySelectorAll('.cnt').forEach(el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/800),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e).toLocaleString();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});document.getElementById('stats').classList.add('fade')}
+}
+async function load(animate){
+  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+  const d=await r.json();
+  const changed=!cur||cur.updatedAt!==d.updatedAt;
+  if(changed) render(d,animate);
+  cur=d; return changed;
+}
+function banner(html,done){const b=$('bn');if(!html){b.className='banner';return}b.className='banner on'+(done?' done':'');b.innerHTML='<span class="dotp"></span>'+html}
+async function pendingReq(){
+  try{const r=await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=20&t=${Date.now()}`);if(!r.ok)return null;const j=await r.json();return j.find(i=>i.title.includes(REQ_TITLE)&&!i.pull_request)||null}catch(e){return null}
+}
+function startPoll(since){
+  clearInterval(pollT); let n=0;
+  pollT=setInterval(async()=>{
+    n++;
+    const changed=await load(true).catch(()=>false);
+    if(changed&&new Date(cur.updatedAt)>since){clearInterval(pollT);banner('<b>업데이트 완료!</b> '+esc(cur.updatedLabel),true);setTimeout(()=>banner(''),15000);return}
+    if(n%3===0){const p=await pendingReq();if(!p&&n>3){await load(true);}}
+    if(n>45){clearInterval(pollT);banner('아직 반영이 안 됐어요. Aside가 켜져 있는지 확인해 주세요.')}
+  },60000);
+}
+$('rf').onclick=async e=>{const b=e.currentTarget;b.classList.add('spin');try{await load(true)}finally{setTimeout(()=>b.classList.remove('spin'),400)}};
+$('up').onclick=()=>{
+  const body='이 이슈를 만들면 Aside가 각 쇼핑몰을 다시 확인해서 현황판(data.json)을 업데이트하고 이 이슈를 닫아요. 그대로 Create 버튼을 누르면 돼요.';
+  window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(REQ_TITLE)}&body=${encodeURIComponent(body)}`,'_blank');
+  banner('<b>업데이트 요청 창을 열었어요.</b> GitHub 창에서 초록색 <b>Create</b>를 누르면 15분 안에 반영돼요. 이 화면은 그대로 두시면 알아서 바뀌어요.');
+  startPoll(new Date());
+};
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
-document.getElementById('rf').onclick=e=>{e.currentTarget.classList.add('spin');location.replace(location.pathname+'?t='+Date.now())};
+(async()=>{
+  try{await load(true)}catch(e){$('upd').textContent='데이터를 불러오지 못했어요'}
+  const p=await pendingReq();
+  if(p){banner('<b>업데이트 진행 대기 중</b> · 요청이 접수됐어요. 15분 안에 반영되고, 이 화면이 알아서 바뀌어요.');startPoll(new Date(p.created_at))}
+})();
 </script>
 </body></html>
